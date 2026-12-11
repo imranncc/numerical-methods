@@ -1,0 +1,25 @@
+name: Verify numerical comparisons
+# Manual only. Requires an approved isolated runner with MATLAB and licensing
+# cleared; the job stays queued until a matching self-hosted runner registers.
+# review_cases asserts the example inventory against expected.txt (the in-repo
+# manifest check) before running every case.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: [self-hosted, matlab]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the suite and retain numeric results only
+        run: |
+          matlab -batch "review_cases" > results.txt 2>&1
+          grep '^PASS ' results.txt
+          passes=$(grep -c '^PASS ' results.txt)
+          distinct=$(grep '^PASS ' results.txt | awk '{print $2}' | sort -u | wc -l | tr -d ' ')
+          echo "passes=$passes distinct=$distinct"
+          [ "$passes" = "72" ] && [ "$distinct" = "72" ]
+      - name: Record runtime version
+        run: matlab -batch "disp(version)"
