@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/rejected_step.m
+Output order   [t y accepted]
+PASS rejected_step [1 0.25 2]
+
+Original line
+continue
+
+Replacement in a disposable copy
+y = trial; continue
+
+Unchanged assertion
+isequal(result,[1 0.25 2])
+
+Observed rejection
+REJECT rejected_step rejected_step:check

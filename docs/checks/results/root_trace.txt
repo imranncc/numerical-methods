@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/root_trace.m
+Output order   [x k r]
+PASS root_trace [1.9459101490553148 6 4.2817181715409554 6.1333566164879745 1.2329921346009183 0.087886866096018146 0.0005426786516675719 2.1304819242118356e-08 1.0658141036401503e-14]
+
+Original line
+while r(end) > 1e-10 && k < 12
+
+Replacement in a disposable copy
+while r(end) > 1e-10 && k < 1
+
+Unchanged assertion
+k > 1 && k <= 12 && numel(r) == k+1 && r(2) > 1e-3 && r(end) <= 1e-10 && abs(x-log(7)) < 1e-10
+
+Observed rejection
+REJECT root_trace root_trace:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/tiny_pivot.m
+Output order   [max(abs(raw)) max(abs(U(:)))]
+PASS tiny_pivot [281474976710655 1]
+
+Original line
+result = [max(abs(raw)) max(abs(U(:)))];
+
+Replacement in a disposable copy
+result = [max(abs(raw)) max(abs(raw))];
+
+Unchanged assertion
+result(1) > 1e12 && result(2) <= 2
+
+Observed rejection
+REJECT tiny_pivot tiny_pivot:check

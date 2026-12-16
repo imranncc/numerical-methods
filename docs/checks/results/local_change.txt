@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/local_change.m
+Output order   [diff(local) diff(globalFit)]
+PASS local_change [0 -0.31250000000000422]
+
+Original line
+local(k) = interp1(x,y,q);
+
+Replacement in a disposable copy
+local(k) = polyval(polyfit(x,y,4),q);
+
+Unchanged assertion
+result(1) == 0 && abs(result(2)) > 0.1
+
+Observed rejection
+REJECT local_change local_change:check

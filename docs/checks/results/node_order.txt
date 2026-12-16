@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/node_order.m
+Output order   [good bad]
+PASS node_order [4 7]
+
+Original line
+good = interp1(t,y(p),1);
+
+Replacement in a disposable copy
+good = interp1(t,y,1);
+
+Unchanged assertion
+good == 4 && bad == 7
+
+Observed rejection
+REJECT node_order node_order:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/precision_budget.m
+Output order   [raw centered]
+PASS precision_budget [0 0.00390625]
+
+Original line
+centered = double(single((base+offset)-base));
+
+Replacement in a disposable copy
+centered = raw;
+
+Unchanged assertion
+raw == 0 && centered == offset
+
+Observed rejection
+REJECT precision_budget precision_budget:check

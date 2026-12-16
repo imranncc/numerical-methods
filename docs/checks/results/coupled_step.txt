@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/coupled_step.m
+Output order   [norm((F(x+h*v)-F(x))/h-J*v) norm(F(x-J\F(x))) norm(F(x-J'\F(x))) norm(F(x))]
+PASS coupled_step [4.1236123416842946e-06 0.015197671963163404 1.969888712764895 0.48600411520891512]
+
+Original line
+result = [norm((F(x+h*v)-F(x))/h-J*v) norm(F(x-J\F(x))) norm(F(x-J'\F(x))) norm(F(x))];
+
+Replacement in a disposable copy
+result = [norm((F(x+h*v)-F(x))/h-J*v) norm(F(x-J'\F(x))) norm(F(x-J'\F(x))) norm(F(x))];
+
+Unchanged assertion
+result(1) < 1e-5 && result(2) < result(4) && result(3) > result(4)
+
+Observed rejection
+REJECT coupled_step coupled_step:check

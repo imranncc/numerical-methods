@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/perturbation_growth.m
+Output order   [gap(end)/u max(abs(normalized-u))]
+PASS perturbation_growth [1024 0]
+
+Original line
+normalized = gap./(2.^(1:10));
+
+Replacement in a disposable copy
+normalized = gap;
+
+Unchanged assertion
+result(1) == 1024 && result(2) == 0
+
+Observed rejection
+REJECT perturbation_growth perturbation_growth:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/gram_rank.m
+Output order   [rank(A) rank(A'*A) norm(A\b-x,inf)]
+PASS gram_rank [2 1 5.1010851098709509e-08]
+
+Original line
+result = [rank(A) rank(A'*A) norm(A\b-x,inf)];
+
+Replacement in a disposable copy
+result = [rank(A) rank(A'*A) norm(pinv(A'*A)*(A'*b)-x,inf)];
+
+Unchanged assertion
+result(1) == 2 && result(2) == 1 && result(3) < 1e-6
+
+Observed rejection
+REJECT gram_rank gram_rank:check

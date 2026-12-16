@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/volume_check.m
+Output order   [training unseen litres]
+PASS volume_check [3.7416573867739418 1.1357576115604062e-13 2.5121479338940403e-15 5.0452057998163315 40 36.049438476562408]
+
+Original line
+degrees = [1 4];
+
+Replacement in a disposable copy
+degrees = [4 4];
+
+Unchanged assertion
+training(2) < 1e-10 && training(1) > 1 && unseen(1) < 1e-10 && unseen(2) > 1 && abs(litres(1)-40) < 1e-10 && abs(litres(2)-40) > 1
+
+Observed rejection
+REJECT volume_check volume_check:check

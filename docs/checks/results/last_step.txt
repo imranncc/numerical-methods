@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/last_step.m
+Output order   [t y h]
+PASS last_step [1 2 0.10000000000000009]
+
+Original line
+h = min(0.3,1-t);
+
+Replacement in a disposable copy
+h = 0.3;
+
+Unchanged assertion
+abs(t-1) < 1e-14 && abs(y-2) < 1e-14 && abs(h-0.1) < 1e-14
+
+Observed rejection
+REJECT last_step last_step:check

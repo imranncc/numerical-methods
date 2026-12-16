@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/newton_basis.m
+Output order   [nested power]
+PASS newton_basis [23 41]
+
+Original line
+nested = y(1)+(q-x(1))*(s(1)+(q-x(2))*a);
+
+Replacement in a disposable copy
+nested = y(1)+(q-x(1))*(s(1)+q*a);
+
+Unchanged assertion
+nested == 23 && power ~= 23
+
+Observed rejection
+REJECT newton_basis newton_basis:check

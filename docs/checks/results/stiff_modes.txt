@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/stiff_modes.m
+Output order   [slow fast damped]
+PASS stiff_modes [0.3486784401000001 10.485760000000001 1.6538171687920203e-13]
+
+Original line
+damped = 1e-5/(1+50*h)^10;
+
+Replacement in a disposable copy
+damped = fast;
+
+Unchanged assertion
+abs(slow-exp(-1)) < 0.03 && fast > 1 && damped < 1e-10
+
+Observed rejection
+REJECT stiff_modes stiff_modes:check

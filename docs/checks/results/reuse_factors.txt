@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/reuse_factors.m
+Output order   [norm(solve(B)-X,inf) norm(solve(changed*X)-X,inf)]
+PASS reuse_factors [0 0.7708333333333337]
+
+Original line
+solve = @(b) U\(L\(P*b));
+
+Replacement in a disposable copy
+solve = @(b) L\(U\(P*b));
+
+Unchanged assertion
+result(1) < 1e-12 && result(2) > 0.1
+
+Observed rejection
+REJECT reuse_factors reuse_factors:check

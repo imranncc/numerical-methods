@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/singular_edge.m
+Output order   [any(isinf(direct)) area]
+PASS singular_edge [1 4]
+
+Original line
+area = trapz(u,2*ones(size(u)));
+
+Replacement in a disposable copy
+area = trapz(u,ones(size(u)));
+
+Unchanged assertion
+result(1) == 1 && abs(area-4) < 1e-14
+
+Observed rejection
+REJECT singular_edge singular_edge:check

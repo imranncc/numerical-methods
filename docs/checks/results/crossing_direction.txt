@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/crossing_direction.m
+Output order   [mean(diff(times)) mean(diff(rise))]
+PASS crossing_direction [2.0000272146888438 4.0000544293776876]
+
+Original line
+rise = times(y(j)<0);
+
+Replacement in a disposable copy
+rise = times;
+
+Unchanged assertion
+abs(result(1)-2) < 0.01 && abs(result(2)-4) < 0.01
+
+Observed rejection
+REJECT crossing_direction crossing_direction:check

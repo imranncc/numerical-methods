@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/edge_nodes.m
+Output order   [err]
+PASS edge_nodes [1.1768682185271631 0.07475448048112443]
+
+Original line
+x = grids{k};
+
+Replacement in a disposable copy
+x = grids{1};
+
+Unchanged assertion
+err(1) > 2*err(2) && err(2) < 0.2
+
+Observed rejection
+REJECT edge_nodes edge_nodes:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/multiplicity.m
+Output order   [abs(plain-2) abs(modified-2)]
+PASS multiplicity [2 0]
+
+Original line
+modified = x-2*f/d;
+
+Replacement in a disposable copy
+modified = x-f/d;
+
+Unchanged assertion
+isequal(result,[2 0])
+
+Observed rejection
+REJECT multiplicity multiplicity:check

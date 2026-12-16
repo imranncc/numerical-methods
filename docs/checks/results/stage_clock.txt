@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/stage_clock.m
+Output order   [mid frozen]
+PASS stage_clock [3.75 3.5]
+
+Original line
+mid = h*f(start+h/2);
+
+Replacement in a disposable copy
+mid = h*f(start);
+
+Unchanged assertion
+mid == 3.75 && mid-frozen == 0.25
+
+Observed rejection
+REJECT stage_clock stage_clock:check

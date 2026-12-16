@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/corner_budget.m
+Output order   [coarse split truth]
+PASS corner_budget [0.28625 0.28609999999999997 0.28609999999999997]
+
+Original line
+split = trapz(nodes,abs(nodes-k));
+
+Replacement in a disposable copy
+split = coarse;
+
+Unchanged assertion
+abs(split-truth) < 1e-14 && abs(coarse-truth) > 1e-5
+
+Observed rejection
+REJECT corner_budget corner_budget:check

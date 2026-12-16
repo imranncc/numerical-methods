@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/late_swap.m
+Output order   [norm(P*A-L*U,inf) norm(P*A-stale*U,inf) P(2,3)]
+PASS late_swap [0 2.5 1]
+
+Original line
+result = [norm(P*A-L*U,inf) norm(P*A-stale*U,inf) P(2,3)];
+
+Replacement in a disposable copy
+result = [norm(P*A-stale*U,inf) norm(P*A-stale*U,inf) P(2,3)];
+
+Unchanged assertion
+result(1) < 1e-12 && result(2) > 1 && result(3) == 1
+
+Observed rejection
+REJECT late_swap late_swap:check

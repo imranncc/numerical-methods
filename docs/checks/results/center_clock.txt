@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/center_clock.m
+Output order   [cond(A) cond(B) fit']
+PASS center_clock [500003000018.82391 1.9999999999999996 9.75 0.25000000000000022]
+
+Original line
+B = [A(:,1) t-mean(t)];
+
+Replacement in a disposable copy
+B = [A(:,1) t];
+
+Unchanged assertion
+cond(A)/cond(B) > 1e6 && abs(fit(2)-0.25) < 1e-10 && abs(fit(1)-9.75) < 1e-10
+
+Observed rejection
+REJECT center_clock center_clock:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/stage_state.m
+Output order   [abs(mid-exp(-h)) abs(euler-exp(-h))]
+PASS stage_state [0.0024492169285951215 0.028800783071404878]
+
+Original line
+mid = y-h*predict;
+
+Replacement in a disposable copy
+mid = y-h*y;
+
+Unchanged assertion
+result(1) < 0.004 && result(2) > 0.02
+
+Observed rejection
+REJECT stage_state stage_state:check

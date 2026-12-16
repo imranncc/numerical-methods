@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/absolute_floor.m
+Output order   [err./scale all(err <= rel)]
+PASS absolute_floor [0.10000000000000001 0.5 0]
+
+Original line
+scale = max(rel,1e-8);
+
+Replacement in a disposable copy
+scale = rel;
+
+Unchanged assertion
+all(err <= scale) && ~all(err <= rel) && all(isfinite(result))
+
+Observed rejection
+REJECT absolute_floor absolute_floor:check

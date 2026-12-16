@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/damped_step.m
+Output order   [abs(f(x)) errors(1) scales(j) errors(j)]
+PASS damped_step [7.875 1323 0.125 2.045654296875]
+
+Original line
+j = find(errors < abs(f(x)),1);
+
+Replacement in a disposable copy
+j = find(errors > abs(f(x)),1);
+
+Unchanged assertion
+j > 1 && errors(1) > abs(f(x)) && all(errors(1:j-1) >= abs(f(x))) && errors(j) < abs(f(x))
+
+Observed rejection
+REJECT damped_step damped_step:check

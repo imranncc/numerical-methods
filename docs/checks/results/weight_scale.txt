@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/weight_scale.m
+Output order   [mean(y) level reference]
+PASS weight_scale [20 10.149253731343284 10.149253731343284]
+
+Original line
+level = (1./sigma)\(y./sigma);
+
+Replacement in a disposable copy
+level = (1./sigma.^2)\(y./sigma.^2);
+
+Unchanged assertion
+abs(level-reference) < 1e-12 && level < 11 && mean(y) == 20
+
+Observed rejection
+REJECT weight_scale weight_scale:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/holdout_leak.m
+Output order   [norm(seen-y(2:2:6)) abs(unseen-1)]
+PASS holdout_leak [0 1]
+
+Original line
+keep = [1 5];
+
+Replacement in a disposable copy
+keep = train;
+
+Unchanged assertion
+isequal(result,[0 1])
+
+Observed rejection
+REJECT holdout_leak holdout_leak:check

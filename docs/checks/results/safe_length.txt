@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/safe_length.m
+Output order   [isinf(naive) ratio]
+PASS safe_length [1 5]
+
+Original line
+ratio = hypot(3*u,4*u)/u;
+
+Replacement in a disposable copy
+ratio = naive/u;
+
+Unchanged assertion
+isinf(naive) && abs(ratio-5) < 1e-14
+
+Observed rejection
+REJECT safe_length safe_length:check

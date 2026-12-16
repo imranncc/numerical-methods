@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/channel_limit.m
+Output order   [aggregate worst]
+PASS channel_limit [0.001 10]
+
+Original line
+worst = max(e./limit);
+
+Replacement in a disposable copy
+worst = aggregate;
+
+Unchanged assertion
+aggregate < 1 && abs(worst-10) < 1e-12
+
+Observed rejection
+REJECT channel_limit channel_limit:check

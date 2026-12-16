@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/component_error.m
+Output order   [norm(r,inf)/norm(b,inf) max(r./abs(b))]
+PASS component_error [9.9999999999999998e-13 1]
+
+Original line
+result = [norm(r,inf)/norm(b,inf) max(r./abs(b))];
+
+Replacement in a disposable copy
+result = [norm(r,inf)/norm(b,inf) max(r)/max(abs(b))];
+
+Unchanged assertion
+result(1) < 1e-9 && result(2) == 1
+
+Observed rejection
+REJECT component_error component_error:check

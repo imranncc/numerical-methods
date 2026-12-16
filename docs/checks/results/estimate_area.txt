@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/estimate_area.m
+Output order   [gap actual]
+PASS estimate_area [0.0016866027492862812 0.00042206218764090364 0.00014072402811243778]
+
+Original line
+gap = abs(diff(z));
+
+Replacement in a disposable copy
+gap = abs(diff(z))/3;
+
+Unchanged assertion
+abs(gap(1)/gap(2)-4) < 0.03 && abs(gap(2)/3/actual-1) < 0.01
+
+Observed rejection
+REJECT estimate_area estimate_area:check

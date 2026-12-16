@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/pivot_rows.m
+Output order   [norm(good-x,inf) norm(A*bad-b,inf)]
+PASS pivot_rows [4.4408920985006262e-16 12]
+
+Original line
+good = U\(L\(P*b));
+
+Replacement in a disposable copy
+good = U\(L\(b));
+
+Unchanged assertion
+result(1) < 1e-12 && result(2) > 1
+
+Observed rejection
+REJECT pivot_rows pivot_rows:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/rank_guard.m
+Output order   [rank(A) norm(diff(training,1,2)) abs(diff(future))]
+PASS rank_guard [1 0 2]
+
+Original line
+result = [rank(A) norm(diff(training,1,2)) abs(diff(future))];
+
+Replacement in a disposable copy
+result = [size(A,2) norm(diff(training,1,2)) abs(diff(future))];
+
+Unchanged assertion
+isequal(result,[1 0 2])
+
+Observed rejection
+REJECT rank_guard rank_guard:check

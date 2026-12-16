@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/step_estimate.m
+Output order   [delta estimate actual]
+PASS step_estimate [8.0399999999869465e-06 2.679999999995649e-06 2.7341923882762131e-06]
+
+Original line
+estimate = delta/3;
+
+Replacement in a disposable copy
+estimate = delta;
+
+Unchanged assertion
+abs(estimate/actual-1) < 0.05 && delta > 2*actual
+
+Observed rejection
+REJECT step_estimate step_estimate:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/hidden_pulse.m
+Output order   [trapz(a,pulse(a)) trapz(b,pulse(b)) trapz(c,pulse(c))]
+PASS hidden_pulse [0 0 0.0078125]
+
+Original line
+c = sort([b (42:44)/128]);
+
+Replacement in a disposable copy
+c = b;
+
+Unchanged assertion
+all(result == [0 0 1/128])
+
+Observed rejection
+REJECT hidden_pulse hidden_pulse:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/rk_order.m
+Output order   [err ratio]
+PASS rk_order [8.3075050938408168e-07 4.9281128622347126e-08 3.000808712627645e-09 16.857375888249599 16.422615815186141]
+
+Original line
+y = y+h*(a+2*b+2*c+d)/6;
+
+Replacement in a disposable copy
+y = y+h*(a+b+3*c+d)/6;
+
+Unchanged assertion
+all(ratio > 15 & ratio < 19) && err(3) < 1e-8
+
+Observed rejection
+REJECT rk_order rk_order:check

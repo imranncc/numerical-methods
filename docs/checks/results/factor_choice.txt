@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/factor_choice.m
+Output order   [p q norm(R'*R-A) rcond(B)]
+PASS factor_choice [0 2 4.4408920985006262e-16 0.5]
+
+Original line
+[~,q] = chol(B);
+
+Replacement in a disposable copy
+[~,q] = chol(A);
+
+Unchanged assertion
+p == 0 && q > 0 && result(3) < 1e-12 && result(4) > 0.1
+
+Observed rejection
+REJECT factor_choice factor_choice:check

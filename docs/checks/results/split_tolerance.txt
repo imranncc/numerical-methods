@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/split_tolerance.m
+Output order   [local sum(local) adjusted]
+PASS split_tolerance [0.16666666666666669 0.16666666666666652 0.3333333333333332 0.083333333333333481]
+
+Original line
+fine = 0:0.5:2;
+
+Replacement in a disposable copy
+fine = 0:1:2;
+
+Unchanged assertion
+all(local < tol) && all(local > tol/2) && sum(local) > tol && adjusted < tol
+
+Observed rejection
+REJECT split_tolerance split_tolerance:check

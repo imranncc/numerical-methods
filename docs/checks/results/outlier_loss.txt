@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/outlier_loss.m
+Output order   [models l1 l2]
+PASS outlier_loss [5 17 62 96 3602 2882]
+
+Original line
+models = [median(y) mean(y)];
+
+Replacement in a disposable copy
+models = [mean(y) mean(y)];
+
+Unchanged assertion
+l1(1) < l1(2) && l2(2) < l2(1)
+
+Observed rejection
+REJECT outlier_loss outlier_loss:check

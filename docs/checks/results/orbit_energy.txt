@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/orbit_energy.m
+Output order   [growth max(abs(energy-1))]
+PASS orbit_energy [391.58339699932185 0.052628169016973203]
+
+Original line
+x = x+h*v;
+
+Replacement in a disposable copy
+x = x+h*(v+h*x);
+
+Unchanged assertion
+growth > 100 && result(2) < 0.06
+
+Observed rejection
+REJECT orbit_energy orbit_energy:check

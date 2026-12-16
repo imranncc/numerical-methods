@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/loss_scale.m
+Output order   [level linear logged]
+PASS loss_scale [8.25 4.8989794855663558 332.75 377.66735395262043 4.6957546058117172 3.6092140304035896]
+
+Original line
+level = [mean(y) exp(mean(log(y)))];
+
+Replacement in a disposable copy
+level = [mean(y) mean(y)];
+
+Unchanged assertion
+linear(1) < linear(2) && logged(2) < logged(1)
+
+Observed rejection
+REJECT loss_scale loss_scale:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/weak_direction.m
+Output order   [norm(A*trial-A*x,inf) norm(trial-x,inf) rcond(A)]
+PASS weak_direction [1.4551915228366852e-11 1 3.6379788070387734e-12]
+
+Original line
+result = [norm(A*trial-A*x,inf) norm(trial-x,inf) rcond(A)];
+
+Replacement in a disposable copy
+result = [norm(A*trial-A*x,inf) norm(A*trial-A*x,inf) rcond(A)];
+
+Unchanged assertion
+result(1) < 1e-9 && result(2) == 1 && result(3) < 1e-10
+
+Observed rejection
+REJECT weak_direction weak_direction:check

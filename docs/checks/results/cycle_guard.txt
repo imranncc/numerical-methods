@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/cycle_guard.m
+Output order   [x repeated accepted]
+PASS cycle_guard [0 1 0 1 0]
+
+Original line
+accepted = repeated && abs(f(x(3))) < 1e-9;
+
+Replacement in a disposable copy
+accepted = repeated;
+
+Unchanged assertion
+repeated && x(2) ~= x(1) && ~accepted
+
+Observed rejection
+REJECT cycle_guard cycle_guard:check

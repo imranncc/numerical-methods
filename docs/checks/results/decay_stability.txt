@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/decay_stability.m
+Output order   [explicit implicit exact]
+PASS decay_stability [16 0.00390625 6.1442123533282098e-06]
+
+Original line
+implicit = (1/(1-z))^4;
+
+Replacement in a disposable copy
+implicit = (1+z)^4;
+
+Unchanged assertion
+explicit > 10 && implicit < 0.01 && implicit-exact > 1e-3
+
+Observed rejection
+REJECT decay_stability decay_stability:check

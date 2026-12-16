@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/slope_guard.m
+Output order   [d trial]
+PASS slope_guard [0 -0.875 -0.39714285714285713]
+
+Original line
+ok = isfinite(d) & d ~= 0;
+
+Replacement in a disposable copy
+ok = isfinite(d) & d == 0;
+
+Unchanged assertion
+isequal(ok,[false true]) && isfinite(trial) && abs(f(trial)) < abs(f(x))
+
+Observed rejection
+REJECT slope_guard slope_guard:check

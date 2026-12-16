@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/end_correction.m
+Output order   [raw corrected]
+PASS end_correction [20.125 20]
+
+Original line
+corrected = raw-h^2*(27-3)/12;
+
+Replacement in a disposable copy
+corrected = raw+h^2*(27-3)/12;
+
+Unchanged assertion
+abs(raw-20) > 0.01 && abs(corrected-20) < 1e-12
+
+Observed rejection
+REJECT end_correction end_correction:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/small_gain.m
+Output order   [direct stable]
+PASS small_gain [0 6.9388939039072284e-18]
+
+Original line
+stable = u/(sqrt(1+u)+1);
+
+Replacement in a disposable copy
+stable = direct;
+
+Unchanged assertion
+direct == 0 && abs(stable-u/2) <= eps(u/2)
+
+Observed rejection
+REJECT small_gain small_gain:check

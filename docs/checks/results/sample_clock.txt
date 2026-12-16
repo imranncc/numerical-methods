@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/sample_clock.m
+Output order   [uniform timed]
+PASS sample_clock [14.5 18]
+
+Original line
+timed = trapz(t,rate);
+
+Replacement in a disposable copy
+timed = trapz(rate);
+
+Unchanged assertion
+timed == 18 && abs(uniform-18) > 1
+
+Observed rejection
+REJECT sample_clock sample_clock:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/reuse_nodes.m
+Output order   [numel(mid) numel(full) estimate trapz(full,f(full))]
+PASS reuse_nodes [4 9 0.046487456321747986 0.046487456321747972]
+
+Original line
+estimate = trapz(old,f(old))/2+sum(f(mid))/8;
+
+Replacement in a disposable copy
+estimate = trapz(old,f(old))/2+sum(f(mid))/4;
+
+Unchanged assertion
+result(1) == 4 && result(2) == 9 && abs(result(3)-result(4)) < 1e-14
+
+Observed rejection
+REJECT reuse_nodes reuse_nodes:check

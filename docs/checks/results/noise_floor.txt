@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/noise_floor.m
+Output order   [err noise./h]
+PASS noise_floor [4.9999999999883471e-05 0.00050000000000016698 5.0000000000000002e-05 0.00050000000000000001]
+
+Original line
+d = ((3*h+noise)-(-3*h-noise))./(2*h);
+
+Replacement in a disposable copy
+d = ((3*h+noise)-(-3*h+noise))./(2*h);
+
+Unchanged assertion
+max(abs(err-noise./h)) < 1e-13 && abs(err(2)/err(1)-10) < 1e-8
+
+Observed rejection
+REJECT noise_floor noise_floor:check

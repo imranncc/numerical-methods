@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/outside_support.m
+Output order   [valid extended]
+PASS outside_support [1 0 1 -1]
+
+Original line
+valid = q >= min(x) & q <= max(x);
+
+Replacement in a disposable copy
+valid = q >= min(x) & q <= max(q);
+
+Unchanged assertion
+isequal(valid,[true false]) && extended(1) == 1 && extended(2) < 0
+
+Observed rejection
+REJECT outside_support outside_support:check

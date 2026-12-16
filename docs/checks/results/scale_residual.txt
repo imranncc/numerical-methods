@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/scale_residual.m
+Output order   [raw rel]
+PASS scale_residual [4.0000000000262048e-05 40 3.9999800001262046e-06 3.9999800000999991e-06]
+
+Original line
+rel(k) = raw(k)/(norm(s*A,inf)*norm(x,inf)+norm(s*b,inf));
+
+Replacement in a disposable copy
+rel(k) = raw(k)/(norm(A,inf)*norm(x,inf)+norm(b,inf));
+
+Unchanged assertion
+raw(1) < 1e-3 && raw(2) > 1 && abs(diff(rel)) < 1e-15
+
+Observed rejection
+REJECT scale_residual scale_residual:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/sum_order.m
+Output order   [running-balance grouped-balance]
+PASS sum_order [0 32]
+
+Original line
+grouped = balance+sum(ones(1,32));
+
+Replacement in a disposable copy
+grouped = running;
+
+Unchanged assertion
+isequal(result,[0 32])
+
+Observed rejection
+REJECT sum_order sum_order:check

@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/fixed_slope.m
+Output order   [gain]
+PASS fixed_slope [0.5 2]
+
+Original line
+next = x-f(x)./slopes;
+
+Replacement in a disposable copy
+next = x-f(x)./slopes(1);
+
+Unchanged assertion
+isequal(gain,[0.5 2])
+
+Observed rejection
+REJECT fixed_slope fixed_slope:check

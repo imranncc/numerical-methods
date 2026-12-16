@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/repeat_knot.m
+Output order   [double(conflict')]
+PASS repeat_knot [0 1]
+
+Original line
+conflict = any(diff(y,1,2) ~= 0 & same,2);
+
+Replacement in a disposable copy
+conflict = any(diff(y,1,2) ~= 0,2);
+
+Unchanged assertion
+isequal(conflict,[false;true])
+
+Observed rejection
+REJECT repeat_knot repeat_knot:check

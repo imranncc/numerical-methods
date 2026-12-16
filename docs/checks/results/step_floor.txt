@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/step_floor.m
+Output order   [err]
+PASS step_floor [0.0043213365751109678 1.6172230221656037e-11 0.41614683654714241]
+
+Original line
+slope = (sin(2+h)-sin(2-h))./(2*h);
+
+Replacement in a disposable copy
+slope = (sin(2+h)-sin(2))./(2*h);
+
+Unchanged assertion
+err(2) < 1e-9 && err(1) > 1e-4 && slope(3) == 0
+
+Observed rejection
+REJECT step_floor step_floor:check

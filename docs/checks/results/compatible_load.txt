@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/compatible_load.m
+Output order   [rank(A) rank([A b]) rank([A c])]
+PASS compatible_load [1 1 2]
+
+Original line
+result = [rank(A) rank([A b]) rank([A c])];
+
+Replacement in a disposable copy
+result = [rank(A) rank([A b]) rank(A)];
+
+Unchanged assertion
+isequal(result,[1 1 2])
+
+Observed rejection
+REJECT compatible_load compatible_load:check

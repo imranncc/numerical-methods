@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/log_increment.m
+Output order   [plain retained]
+PASS log_increment [0 0 -6.9388939039072284e-18 6.9388939039072284e-18]
+
+Original line
+retained = log1p(u);
+
+Replacement in a disposable copy
+retained = plain;
+
+Unchanged assertion
+all(plain == 0) && all(abs(retained-u) <= eps(abs(u)))
+
+Observed rejection
+REJECT log_increment log_increment:check
