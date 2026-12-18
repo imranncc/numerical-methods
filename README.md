@@ -1,6 +1,6 @@
 # When the numbers agree
 
-Two sampling grids give the same answer. Can both miss the entire signal? These 72 small MATLAB experiments pair a tempting conclusion with an independent check.
+Two sampling grids give the same answer. Can both miss the entire signal? These 73 small MATLAB experiments pair a tempting conclusion with an independent check.
 
 ## Try a missed pulse
 
@@ -25,12 +25,16 @@ Run `volume_check()` after the same setup. A fictional meter reads litres per se
 | Does a narrow interval prove a root? | [Sign jump](examples/bracket_limit.m) |
 | Can a smooth fit predict negative flow? | [Shape check](examples/shape_check.m) |
 
+## What can three samples tell us?
+
+Run `amplitude_bounds()` with the examples folder on the path. Two curves agree at all three fictional coordinates but reach 3 MPa at different counts. [Inspect both crossings](docs/checks/amplitude_bounds.md) and the assumption behind each.
+
 ## Follow a simulated oscillator
 
 Compare `orbit_energy()` with `phase_drift()`. The first tracks the largest energy deviation over 600 steps. The second shows how a method that preserves amplitude can still lose a radian of phase. For a sampled signal, `crossing_direction()` shows why alternating rising and falling crossings halve the reported period.
 
 ## Verify the collection
 
-Run `matlab -batch "review_cases"` from this directory or call `review_cases` in MATLAB. Expect 72 PASS lines in the complete set. Each function owns its input, computes both outcomes and asserts the comparison before returning a row vector. The runner discovers local examples, rejects shadowed functions and restores the search path. It checks the file list against expected.txt before execution and stops on the first failure. Keep that file with the complete set. See [architecture](docs/Architecture.md) for the eight groups. See the [decision and output guide](docs/Decisions.md) and [diagnosis steps](runbooks/Diagnosis.md).
+Run `matlab -batch "review_cases"` from this directory or call `review_cases` in MATLAB. Expect 73 PASS lines in the complete set. Each function owns its input, computes both outcomes and asserts the comparison before returning a row vector. The runner discovers local examples, rejects shadowed functions and restores the search path. It checks the file list against expected.txt before execution and stops on the first failure. Keep that file with the complete set. See [architecture](docs/Architecture.md) for the eight groups. See the [decision and output guide](docs/Decisions.md) and [diagnosis steps](runbooks/Diagnosis.md).
 
 The examples use double precision, synthetic inputs and fixed thresholds. They demonstrate failure modes on specific data. They do not certify a general solver, a sensor or a worst-case error bound. Last digits may vary across platforms.

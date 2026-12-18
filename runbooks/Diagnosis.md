@@ -7,4 +7,4 @@
 
 ## Missing or unexpected examples
 
-Check that expected.txt is present and contains 72 unique names. Compare with the examples folder before executing anything. If a file is missing, restore it from the reviewed copy. Never edit the list to bypass a mismatch. For a path collision, start from a fresh trusted directory without the conflicting function. Recheck the original numerical result before changing the model.
+Check that expected.txt is present and contains 73 unique names. Compare with the examples folder before executing anything. If a file is missing, restore it from the reviewed copy. Never edit the list to bypass a mismatch. For a path collision, start from a fresh trusted directory without the conflicting function. Recheck the original numerical result before changing the model.

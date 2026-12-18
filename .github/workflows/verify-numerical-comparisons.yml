@@ -20,6 +20,6 @@ jobs:
           passes=$(grep -c '^PASS ' results.txt)
           distinct=$(grep '^PASS ' results.txt | awk '{print $2}' | sort -u | wc -l | tr -d ' ')
           echo "passes=$passes distinct=$distinct"
-          [ "$passes" = "72" ] && [ "$distinct" = "72" ]
+          [ "$passes" = "73" ] && [ "$distinct" = "73" ]
       - name: Record runtime version
         run: matlab -batch "disp(version)"

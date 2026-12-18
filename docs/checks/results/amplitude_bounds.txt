@@ -1,0 +1,15 @@
+MATLAB R2026b | Apple silicon | examples/amplitude_bounds.m
+Output order in cycles   [lower upper firstCrossing secondCrossing]
+PASS amplitude_bounds [1000 10000 2000 8000]
+
+Original line
+pair = x([left right]);
+
+Replacement in a disposable copy
+pair = repmat(interp1(y,x,q,'linear'),1,2);
+
+Unchanged assertion
+isequal(bounds,[1000 10000])
+
+Observed rejection
+REJECT amplitude_bounds amplitude_bounds:check

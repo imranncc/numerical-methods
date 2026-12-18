@@ -66,6 +66,7 @@ Each note links to the working function, a related experiment and a text file wi
 
 ## Interpolation
 
+- [D73 · Bound a sparse inverse lookup](amplitude_bounds.md) · [Output](results/amplitude_bounds.txt)
 - [D43 · Detect negative spline predictions between positive readings](shape_check.md) · [Output](results/shape_check.txt)
 - [D44 · Preserve sample pairs when sorting interpolation nodes](node_order.md) · [Output](results/node_order.txt)
 - [D45 · Distinguish duplicate readings from contradictory knots](repeat_knot.md) · [Output](results/repeat_knot.txt)

@@ -1,4 +1,5 @@
 absolute_floor
+amplitude_bounds
 band_solve
 bracket_limit
 center_clock

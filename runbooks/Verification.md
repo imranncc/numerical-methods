@@ -4,7 +4,7 @@
 
 ## Run the complete set
 
-Use a clean working copy with base MATLAB available. Confirm that [expected.txt](../expected.txt) exists and contains 72 distinct names before starting. The runner falls back to file discovery if this list is absent. In that mode a missing example paired with an unexpected one can still produce 72 distinct names.
+Use a clean working copy with base MATLAB available. Confirm that [expected.txt](../expected.txt) exists and contains 73 distinct names before starting. The runner falls back to file discovery if this list is absent. In that mode a missing example paired with an unexpected one can still produce 73 distinct names.
 
 From the repository root run `matlab -batch "review_cases"`. Require a successful exit and one PASS row for each expected name. Compare the names as well as the count. The runner stops on the first failed assertion. A partial list cannot establish that the remaining examples passed.
 

@@ -348,6 +348,12 @@ Output order follows `[transformed original valid]`.
 
 ## Interpolation
 
+### D73 · Bound a sparse inverse lookup
+
+At 3 MPa the fictional table brackets the crossing between 1,000 and 10,000 cycles. A straight segment picks 5,500. Two other strictly decreasing curves through all the samples pick 2,000 and 8,000. Report the enclosing counts unless an interpolation rule is justified. At a sampled amplitude both limits coincide. Outside the range the lookup stops.
+
+Run [`amplitude_bounds`](../examples/amplitude_bounds.m). The row gives lower and upper sample counts followed by two possible crossing counts, all in cycles. [Inspect the comparison](checks/amplitude_bounds.md).
+
 ### D43 · Detect negative spline predictions between positive readings
 
 Smooth splines may overshoot. Use shape preserving interpolation to keep a floor at the cost of second derivative continuity. Reconsider for oscillatory processes.

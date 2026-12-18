@@ -19,6 +19,6 @@ Every example is a zero-input MATLAB function. The first statement after its hel
 
 ## Boundaries
 
-The runner visits files alphabetically. The examples share no persistent state. Running one function directly bypasses inventory checks. A subset without expected.txt uses discovery, so always confirm the complete set has 72 names. A name list does not authenticate source bytes. Inspect source before execution.
+The runner visits files alphabetically. The examples share no persistent state. Running one function directly bypasses inventory checks. A subset without expected.txt uses discovery, so always confirm the complete set has 73 names. A name list does not authenticate source bytes. Inspect source before execution.
 
 Exact dyadic quantities use equality. Numerical approximations use tolerances, factor comparisons or ordering. Some examples deliberately compute a nonfinite intermediate and return an indicator. A nonfinite returned measurement is always an error. The fixtures have no random seeds, network calls, external data, timing benchmarks or write operations. A fixed experiment cannot guarantee behavior for arbitrary inputs.
